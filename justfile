@@ -13,7 +13,7 @@ bin := 'nab'
 # Build the project (default recipe)
 build:
     if ! test -d build; then \
-        conan install . --build=missing --profile:all=profiles/detect; \
+        conan install . --build=missing --profile:all=profiles/detect ${CONAN_EXTRA_ARGS:-}; \
         cmake {{ preset }}; \
     fi
 
@@ -48,8 +48,7 @@ test *ARGS: build
 
 # Build and lint with Clang-Tidy
 lint: build
-    clang-tidy -p {{ bin-dir }} --quiet --use-color --warnings-as-errors='*' \
-        ${CLANG_TIDY_EXTRA_ARGS:-} $(jq -r '.[].file' {{ bin-dir }}/compile_commands.json | sort -u)
+    run-clang-tidy -p {{ bin-dir }} -quiet -use-color -warnings-as-errors='*'
 
 # Check formatting with Clang-Format
 fmt-check:

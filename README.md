@@ -106,11 +106,11 @@ Packets written to: example.pcap
 - `sudo` privileges or equivalent for capturing network packets (on Linux, specifically CAP_NET_RAW and CAP_NET_ADMIN)
 - For [Nix](https://github.com/NixOS/nix) users, the toolchain is included as a flake.
 - Otherwise, the following toolchain must be installed:
-  - C++23 compiler such as GCC 14+ or Clang 18+ (tested with GCC 16 and Clang 21 in CI)
+  - C++23 compiler such as GCC 14+ or Clang 18+ (tested with LLVM Clang 22 in CI)
   - CMake 3.25+
   - Conan 2.x
   - The command runner [Just](https://github.com/casey/just)
-  - `clang-tidy` and `clang-format` (only if linting/formatting)
+  - `clang-tidy`, `run-clang-tidy`, and `clang-format` (only if linting/formatting)
   - [Termshark](https://github.com/gcla/termshark) or [TShark](https://www.wireshark.org/docs/man-pages/tshark.html) (only if inspecting PCAP files)
 
 ### Steps

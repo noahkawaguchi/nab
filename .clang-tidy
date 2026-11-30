@@ -6,6 +6,7 @@ Checks: >
   clang-analyzer-*,
   concurrency-*,
   cppcoreguidelines-*,
+  -cppcoreguidelines-pro-bounds-avoid-unchecked-container-access,
   hicpp-*,
   -hicpp-signed-bitwise,
   misc-*,
