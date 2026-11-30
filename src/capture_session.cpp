@@ -28,9 +28,9 @@ void print_packet(
   const nab::ParsedPacket     &parsed,
   const int                    count
 ) {
-  const int              len{raw_packet->getRawDataLen()};
-  const std::string_view src_ip{parsed.src_ip.value_or("<unknown source IP>")};
-  const std::string_view dst_ip{parsed.dst_ip.value_or("<unknown destination IP>")};
+  const int         len{raw_packet->getRawDataLen()};
+  const std::string src_ip{parsed.src_ip.value_or("<unknown source IP>")};
+  const std::string dst_ip{parsed.dst_ip.value_or("<unknown destination IP>")};
 
   // Print based on protocol
   if (parsed.protocol == nab::Protocol::Tcp || parsed.protocol == nab::Protocol::Udp) {
