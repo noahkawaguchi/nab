@@ -39,7 +39,7 @@ jobs:
           path: ~/.conan2/p
           key: >-
             conan-${{ runner.os }}-${{ runner.arch }}-${{
-            hashFiles('conanfile.txt', 'profiles/**') }}
+            hashFiles('conanfile.txt', 'profiles/**', 'flake.lock') }}
           restore-keys: conan-${{ runner.os }}-${{ runner.arch }}-
 
       - name: Run tests

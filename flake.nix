@@ -1,38 +1,37 @@
 {
   inputs.nixpkgs.url = "github:nixos/nixpkgs/nixos-unstable";
 
-  outputs =
-    { nixpkgs, ... }:
-    {
-      devShells = nixpkgs.lib.genAttrs [ "aarch64-linux" "x86_64-linux" "aarch64-darwin" ] (
-        system:
-        let
-          pkgs = import nixpkgs { inherit system; };
-        in
-        {
-          default = pkgs.mkShell {
-            packages = with pkgs; [
-              clang-tools
-              cmake
-              codebook
-              conan
-              jq
-              just
-              termshark
-            ];
+  outputs = { nixpkgs, ... }: {
+    devShells = nixpkgs.lib.genAttrs [ "aarch64-linux" "x86_64-linux" "aarch64-darwin" ] (
+      system:
+      let
+        pkgs = import nixpkgs { inherit system; };
+        llvm = pkgs.llvmPackages_22;
+      in
+      {
+        # Use LLVM Clang and libc++ on all platforms, with Clang-Tidy, Clang-Format, and Clangd from
+        # the same LLVM version as the compiler
+        default = pkgs.mkShell.override { stdenv = llvm.libcxxStdenv; } {
+          packages = with pkgs; [
+            llvm.clang-tools
+            cmake
+            codebook
+            conan
+            jq
+            just
+            termshark
+          ];
 
-            shellHook =
-              # Clang-Tidy does its own separate GCC toolchain auto-detection, which finds the
-              # system libstdc++ in CI independent of the CC/CXX environment variables, so pass this
-              # through to be read in the `justfile` recipe
-              if pkgs.stdenv.hostPlatform.isLinux then
-                ''
-                  export CLANG_TIDY_EXTRA_ARGS="--extra-arg=--gcc-toolchain=${pkgs.gcc.cc}"
-                ''
-              else
-                "";
-          };
-        }
-      );
-    };
+          # Conan's standard library detection for Clang on Linux can't distinguish libc++ from
+          # libstdc++, so pass this through to be read in the `justfile` recipe. Conan then adds
+          # `-stdlib=libc++`, which the Nixpkgs Clang wrapper makes redundant when compiling, and
+          # dependencies built with `-Werror` would fail on the resulting unused argument warning.
+          shellHook = ''
+            export CONAN_EXTRA_ARGS="--settings:all=compiler.libcxx=libc++ \
+              --conf:all=tools.build:cxxflags=['-Wno-unused-command-line-argument']"
+          '';
+        };
+      }
+    );
+  };
 }
