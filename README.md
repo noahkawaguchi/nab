@@ -110,7 +110,7 @@ Packets written to: example.pcap
   - CMake 3.25+
   - Conan 2.x
   - The command runner [Just](https://github.com/casey/just)
-  - `clang-tidy` and `clang-format` (only if linting/formatting)
+  - `clang-tidy`, `run-clang-tidy`, and `clang-format` (only if linting/formatting)
   - [Termshark](https://github.com/gcla/termshark) or [TShark](https://www.wireshark.org/docs/man-pages/tshark.html) (only if inspecting PCAP files)
 
 ### Steps

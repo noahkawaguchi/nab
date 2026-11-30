@@ -48,8 +48,7 @@ test *ARGS: build
 
 # Build and lint with Clang-Tidy
 lint: build
-    clang-tidy -p {{ bin-dir }} --quiet --use-color --warnings-as-errors='*' \
-        $(jq -r '.[].file' {{ bin-dir }}/compile_commands.json | sort -u)
+    run-clang-tidy -p {{ bin-dir }} -quiet -use-color -warnings-as-errors='*'
 
 # Check formatting with Clang-Format
 fmt-check:

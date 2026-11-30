@@ -17,7 +17,6 @@
             cmake
             codebook
             conan
-            jq
             just
             termshark
           ];
