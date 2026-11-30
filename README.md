@@ -2,7 +2,7 @@
 
 [![CI](https://github.com/noahkawaguchi/nab/actions/workflows/ci.yml/badge.svg)](https://github.com/noahkawaguchi/nab/actions/workflows/ci.yml)
 
-A lightweight, modern C++23 network packet capture and analysis tool.
+A lightweight, modern C++26 network packet capture and analysis tool.
 
 ## Table of Contents
 
@@ -106,7 +106,7 @@ Packets written to: example.pcap
 - `sudo` privileges or equivalent for capturing network packets (on Linux, specifically CAP_NET_RAW and CAP_NET_ADMIN)
 - For [Nix](https://github.com/NixOS/nix) users, the toolchain is included as a flake.
 - Otherwise, the following toolchain must be installed:
-  - C++23 compiler such as GCC 14+ or Clang 18+ (tested with LLVM Clang 22 in CI)
+  - C++26 compiler such as GCC 14+ or Clang 18+ (tested with LLVM Clang 22 in CI)
   - CMake 3.25+
   - Conan 2.x
   - The command runner [Just](https://github.com/casey/just)
@@ -147,7 +147,7 @@ With the binary running, create some network activity (e.g. `curl example.com`) 
 
 ## Technical Highlights
 
-- Modern C++23 features and idioms such as `std::optional`, `std::ranges`, `std::print`, brace initialization, trailing return types, and const correctness
+- Modern C++ features and idioms such as `std::optional`, `std::ranges`, `std::print`, `std::span::at`, brace initialization, trailing return types, and const correctness
 - Manual parsing of Ethernet and IPv4 headers from raw bytes
 - Memory management with `std::span` and `std::string_view` for zero-copy buffer access and smart pointers for RAII
 - Thread-safe packet handling with atomics and condition variables
