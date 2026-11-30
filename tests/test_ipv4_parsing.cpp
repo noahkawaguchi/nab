@@ -61,22 +61,22 @@ TEST_CASE("parse_ipv4_packet identifies different protocols", "[ipv4]") {
   constexpr std::size_t protocol_byte{23}; // Protocol field is at byte 23
 
   SECTION("TCP protocol") {
-    packet[protocol_byte] = 6;
-    const auto parsed     = parse_ipv4_packet(std::span{packet});
+    packet.at(protocol_byte) = 6;
+    const auto parsed        = parse_ipv4_packet(std::span{packet});
     REQUIRE(parsed.has_value());
     CHECK(parsed->protocol == Protocol::Tcp);
   }
 
   SECTION("UDP protocol") {
-    packet[protocol_byte] = 17;
-    const auto parsed     = parse_ipv4_packet(std::span{packet});
+    packet.at(protocol_byte) = 17;
+    const auto parsed        = parse_ipv4_packet(std::span{packet});
     REQUIRE(parsed.has_value());
     CHECK(parsed->protocol == Protocol::Udp);
   }
 
   SECTION("ICMP protocol") {
-    packet[protocol_byte] = 1;
-    const auto parsed     = parse_ipv4_packet(std::span{packet});
+    packet.at(protocol_byte) = 1;
+    const auto parsed        = parse_ipv4_packet(std::span{packet});
     REQUIRE(parsed.has_value());
     CHECK(parsed->protocol == Protocol::Icmp);
   }

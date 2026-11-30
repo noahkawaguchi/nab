@@ -31,7 +31,7 @@ enum class PortNumber : std::uint16_t {
 namespace nab {
 
 auto format_ip_addr(const std::span<const std::uint8_t, 4> ip) -> std::string {
-  return std::format("{}.{}.{}.{}", ip[0], ip[1], ip[2], ip[3]);
+  return std::format("{}.{}.{}.{}", ip.at(0), ip.at(1), ip.at(2), ip.at(3));
 }
 
 auto parse_ethernet_header(const std::span<const std::uint8_t> packet) -> std::optional<EtherType> {
@@ -39,7 +39,7 @@ auto parse_ethernet_header(const std::span<const std::uint8_t> packet) -> std::o
 
   // EtherType is big-endian (2 bytes at offset 12-13)
   // NOLINTNEXTLINE(cppcoreguidelines-avoid-magic-numbers,readability-magic-numbers)
-  return static_cast<EtherType>((packet[12] << 8) | packet[13]);
+  return static_cast<EtherType>((packet.at(12) << 8) | packet.at(13));
 }
 
 auto parse_ipv4_packet(const std::span<const std::uint8_t> packet) -> std::optional<ParsedPacket> {
@@ -50,14 +50,14 @@ auto parse_ipv4_packet(const std::span<const std::uint8_t> packet) -> std::optio
   const auto ip_header = packet.subspan(ETHERNET_BYTES);
 
   // Byte 0: header length (bottom 4 bits) in 32-bit words
-  const auto internet_header_len = static_cast<std::uint8_t>(ip_header[0] & 0x0F);
+  const auto internet_header_len = static_cast<std::uint8_t>(ip_header.at(0) & 0x0F);
 
   ParsedPacket parsed;
 
   // NOLINTBEGIN(cppcoreguidelines-avoid-magic-numbers,readability-magic-numbers)
 
   // Byte 9: protocol (6=TCP, 17=UDP, 1=ICMP, etc.)
-  parsed.protocol = parse_protocol(ip_header[9]);
+  parsed.protocol = parse_protocol(ip_header.at(9));
 
   // Bytes 12-15: source IP address (4 bytes)
   parsed.src_ip = format_ip_addr(ip_header.subspan<12, 4>());
@@ -85,10 +85,10 @@ auto parse_ipv4_packet(const std::span<const std::uint8_t> packet) -> std::optio
       // Both TCP and UDP have ports at the same location
       // Bytes 0-1: source port (big-endian)
       // Bytes 2-3: destination port (big-endian)
-      parsed
-        .src_port = static_cast<std::uint16_t>((transport_header[0] << 8) | transport_header[1]);
-      parsed
-        .dst_port = static_cast<std::uint16_t>((transport_header[2] << 8) | transport_header[3]);
+      parsed.src_port =
+        static_cast<std::uint16_t>((transport_header.at(0) << 8) | transport_header.at(1));
+      parsed.dst_port =
+        static_cast<std::uint16_t>((transport_header.at(2) << 8) | transport_header.at(3));
 
       // NOLINTEND(cppcoreguidelines-avoid-magic-numbers,readability-magic-numbers)
     }

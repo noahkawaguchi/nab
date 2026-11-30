@@ -44,14 +44,14 @@ auto parse_args(const std::span<const char *const> args)
   std::optional<std::string>   host{};
 
   for (std::size_t i{1}, args_len{args.size()}; i < args_len; i++) {
-    const std::string_view arg{args[i]};
+    const std::string_view arg{args.at(i)};
 
     if (arg == "-o") {
       if (i + 1 >= args_len) {
         std::println(stderr, "-o requires a value");
         return 1;
       }
-      output_file_name = args[++i];
+      output_file_name = args.at(++i);
     }
 
     else if (arg == "--protocol") {
@@ -61,7 +61,7 @@ auto parse_args(const std::span<const char *const> args)
       }
 
       // Attempt to parse the following arg as one of the valid protocols
-      const std::string_view protocol_arg{args[++i]};
+      const std::string_view protocol_arg{args.at(++i)};
       protocol.emplace(nab::parse_protocol(protocol_arg));
 
       if (protocol == nab::Protocol::Unknown) {
@@ -81,7 +81,7 @@ auto parse_args(const std::span<const char *const> args)
       }
 
       // Attempt to parse the following arg as a port number
-      const std::string_view port_arg{args[++i]};
+      const std::string_view port_arg{args.at(++i)};
       std::uint16_t          port_num{};
 
       // NOLINTNEXTLINE(bugprone-suspicious-stringview-data-usage)
@@ -98,11 +98,11 @@ auto parse_args(const std::span<const char *const> args)
         std::println(stderr, "--host requires a value");
         return 1;
       }
-      host.emplace(args[++i]);
+      host.emplace(args.at(++i));
     }
 
     else if (arg == "--help" || arg == "-h") {
-      std::println("Usage: {} [options]", args[0]);
+      std::println("Usage: {} [options]", args.at(0));
       std::print(
         "Options:\n"
         "  -o <file>          Write captured packets to pcap file\n"

@@ -147,7 +147,7 @@ With the binary running, create some network activity (e.g. `curl example.com`) 
 
 ## Technical Highlights
 
-- Modern C++ features and idioms such as `std::optional`, `std::ranges`, `std::print`, brace initialization, trailing return types, and const correctness
+- Modern C++ features and idioms such as `std::optional`, `std::ranges`, `std::print`, `std::span::at`, brace initialization, trailing return types, and const correctness
 - Manual parsing of Ethernet and IPv4 headers from raw bytes
 - Memory management with `std::span` and `std::string_view` for zero-copy buffer access and smart pointers for RAII
 - Thread-safe packet handling with atomics and condition variables
