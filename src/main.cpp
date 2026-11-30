@@ -11,7 +11,6 @@
 #include <span>
 #include <string>
 #include <string_view>
-#include <system_error>
 #include <tuple>
 #include <variant>
 
@@ -85,11 +84,8 @@ auto parse_args(const std::span<const char *const> args)
       const std::string_view port_arg{args[++i]};
       std::uint16_t          port_num{};
 
-      const auto [_, ec] =
-        // NOLINTNEXTLINE(bugprone-suspicious-stringview-data-usage)
-        std::from_chars(port_arg.data(), std::to_address(port_arg.end()), port_num);
-
-      if (ec != std::errc{}) {
+      // NOLINTNEXTLINE(bugprone-suspicious-stringview-data-usage)
+      if (!std::from_chars(port_arg.data(), std::to_address(port_arg.end()), port_num)) {
         std::println(stderr, "Invalid port number: {}", port_arg);
         return 1;
       }
