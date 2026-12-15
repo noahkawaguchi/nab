@@ -6,6 +6,20 @@ set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
 set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 
+# Additional compiler warnings for all targets defined here (not prebuilt dependencies whose headers
+# are included as system headers)
+add_compile_options(
+  -Wall
+  -Wextra
+  -Wpedantic
+  -Wconversion
+  -Wshadow-all
+  -Wold-style-cast
+  -Wimplicit-fallthrough
+  -Wextra-semi
+  -Wdocumentation
+)
+
 find_package(PcapPlusPlus REQUIRED)
 
 # Core library (shared between main executable and tests)
