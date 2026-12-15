@@ -50,6 +50,8 @@ TEST_CASE("PacketFilter matches port correctly", "[filter]") {
 TEST_CASE("PacketFilter matches host IP correctly", "[filter]") {
   static constexpr ParsedPacket packet{
     .protocol = Protocol::Tcp,
+    .src_port = std::nullopt,
+    .dst_port = std::nullopt,
     .src_ip   = "192.168.1.100",
     .dst_ip   = "10.0.0.1",
   };
