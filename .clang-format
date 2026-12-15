@@ -1,4 +1,4 @@
-# Shared between C and C++
+#### Shared between C and C++ ####
 AlignAfterOpenBracket: BlockIndent
 AlignConsecutiveAssignments: Consecutive
 AlignConsecutiveDeclarations: Consecutive
@@ -15,14 +15,30 @@ AllowShortLoopsOnASingleLine: true
 BinPackArguments: false
 BinPackParameters: OnePerLine
 BreakBeforeBinaryOperators: NonAssignment
+IncludeBlocks: Regroup
+# Simplified version of Google's general-to-specific ordering
+IncludeCategories:
+  # C++ standard library headers (no directory or extension), or nothing in C
+  - Regex: "^<[a-z_]+>$"
+    Priority: 1
+    CaseSensitive: true
+  # Third-party and platform headers, or standard library headers in C
+  - Regex: "^<"
+    Priority: 2
+  # Project headers (everything else)
+  - Regex: ".*"
+    Priority: 3
+# For example, make foo.h(pp) seen as the "main" include in foo_test.c(pp)
+IncludeIsMainRegex: "([-_]test)?$"
 InsertNewlineAtEOF: true
 PenaltyBreakBeforeMemberAccess: 0
+QualifierAlignment: Left
 
-# Different between C and C++
+#### Different between C and C++ ####
 ColumnLimit: 100
 ContinuationIndentWidth: 2
 IndentWidth: 2
 
-# Only used in C++
+#### Only used in C++ ####
 ConstructorInitializerIndentWidth: 2
 LambdaBodyIndentation: OuterScope

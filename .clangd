@@ -1,4 +1,5 @@
 CompileFlags:
+  # Build directory used by CMake's `conan-release` preset
   CompilationDatabase: build/Release
 
 Diagnostics:

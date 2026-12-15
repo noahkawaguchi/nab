@@ -6,6 +6,20 @@ set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
 set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 
+# Additional compiler warnings for all targets defined here (not prebuilt dependencies whose headers
+# are included as system headers)
+add_compile_options(
+  -Wall
+  -Wextra
+  -Wpedantic
+  -Wconversion
+  -Wshadow-all
+  -Wold-style-cast
+  -Wimplicit-fallthrough
+  -Wextra-semi
+  -Wdocumentation
+)
+
 find_package(PcapPlusPlus REQUIRED)
 
 # Core library (shared between main executable and tests)
@@ -27,10 +41,10 @@ target_link_libraries(nab PRIVATE nab_lib)
 # Build tests
 find_package(Catch2 3 REQUIRED)
 add_executable(nab_tests
-    tests/test_ethernet_parsing.cpp
-    tests/test_ipv4_parsing.cpp
-    tests/test_packet_filter.cpp
-    tests/test_protocol_utils.cpp
+    tests/ethernet_parsing_test.cpp
+    tests/ipv4_parsing_test.cpp
+    tests/packet_filter_test.cpp
+    tests/protocol_utils_test.cpp
 )
 target_link_libraries(nab_tests PRIVATE nab_lib Catch2::Catch2WithMain)
 

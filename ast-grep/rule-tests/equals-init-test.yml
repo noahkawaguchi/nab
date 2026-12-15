@@ -1,0 +1,36 @@
+id: equals-init
+valid:
+  - int x{1};
+  - int arr[]{1, 2};
+  - std::vector<int> v{};
+  - int x(1);
+  - auto x = 1;
+  - const auto &x = y;
+  - auto *p = &x;
+  - decltype(auto) x = y;
+  - auto [a, b] = std::pair{1, 2};
+  - struct S { int m{0}; };
+  - struct S { static constexpr auto k = 1; };
+  - void f() { if (auto x = g()) {} }
+  - void f(int x = 0);
+  - template <int N = 3> struct S {};
+  - using X = int;
+  - enum E { A = 1 };
+  - void f() { x = 1; }
+invalid:
+  - int x = 1;
+  - int x = {1};
+  - std::vector<int> v = {};
+  - int arr[] = {1, 2};
+  - const std::string s = "hi";
+  - const int &r = x;
+  - int *p = nullptr, q = 3;
+  - std::enable_if_t<(1 == 1), int> x = 3;
+  - bool b = x <= 3;
+  - struct S { int m = 0; };
+  - struct S { static constexpr int k = 5; };
+  - struct S { std::vector<int> v = {1, 2}; };
+  - void f() { for (int i = 0; i < 3; ++i) {} }
+  - void f() { if (int x = g(); x) {} }
+  - void f() { if (int x = g()) {} }
+  - auto fn = [] { int x = 1; return x; };

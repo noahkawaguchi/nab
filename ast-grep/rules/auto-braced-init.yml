@@ -1,0 +1,27 @@
+id: auto-braced-init
+language: Cpp
+severity: warning
+message: >-
+  use `auto x = value` or `auto x = T{...}` for consistency and because
+  `auto x = {...}` deduces `std::initializer_list`
+
+rule:
+  all:
+    - any:
+        # Variables (local, namespace scope, and `for` and `if` initializers)
+        - all:
+            - kind: init_declarator
+            - inside:
+                stopBy: neighbor
+                has: { field: type, kind: placeholder_type_specifier }
+        # Static members and declarations in conditions
+        - all:
+            - any:
+                - kind: field_declaration
+                - all:
+                    - kind: declaration
+                    - inside: { kind: condition_clause, field: value }
+            - has: { field: type, kind: placeholder_type_specifier }
+    - any:
+        - has: { field: value, kind: initializer_list }
+        - has: { field: default_value, kind: initializer_list }

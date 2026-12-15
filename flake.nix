@@ -1,5 +1,5 @@
 {
-  inputs.nixpkgs.url = "github:nixos/nixpkgs/nixos-unstable";
+  inputs.nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
 
   outputs = { nixpkgs, ... }: {
     devShells = nixpkgs.lib.genAttrs [ "aarch64-linux" "x86_64-linux" "aarch64-darwin" ] (
@@ -13,7 +13,10 @@
         # the same LLVM version as the compiler
         default = pkgs.mkShell.override { stdenv = llvm.libcxxStdenv; } {
           packages = with pkgs; [
-            llvm.clang-tools
+            # Make the tools use libc++ headers on all platforms to match the compiler
+            (llvm.clang-tools.override { enableLibcxx = true; })
+
+            ast-grep
             cmake
             codebook
             conan

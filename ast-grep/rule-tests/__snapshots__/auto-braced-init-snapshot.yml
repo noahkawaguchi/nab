@@ -1,0 +1,174 @@
+id: auto-braced-init
+snapshots:
+  "auto [a, b]{std::pair{1, 2}};":
+    labels:
+    - source: "[a, b]{std::pair{1, 2}}"
+      style: primary
+      start: 5
+      end: 28
+    - source: auto
+      style: secondary
+      start: 0
+      end: 4
+    - source: auto
+      style: secondary
+      start: 0
+      end: 4
+    - source: "{std::pair{1, 2}}"
+      style: secondary
+      start: 11
+      end: 28
+  "auto x = {1, 2};":
+    labels:
+    - source: x = {1, 2}
+      style: primary
+      start: 5
+      end: 15
+    - source: auto
+      style: secondary
+      start: 0
+      end: 4
+    - source: auto
+      style: secondary
+      start: 0
+      end: 4
+    - source: "{1, 2}"
+      style: secondary
+      start: 9
+      end: 15
+  "auto x = {1};":
+    labels:
+    - source: x = {1}
+      style: primary
+      start: 5
+      end: 12
+    - source: auto
+      style: secondary
+      start: 0
+      end: 4
+    - source: auto
+      style: secondary
+      start: 0
+      end: 4
+    - source: "{1}"
+      style: secondary
+      start: 9
+      end: 12
+  "auto x{1};":
+    labels:
+    - source: x{1}
+      style: primary
+      start: 5
+      end: 9
+    - source: auto
+      style: secondary
+      start: 0
+      end: 4
+    - source: auto
+      style: secondary
+      start: 0
+      end: 4
+    - source: "{1}"
+      style: secondary
+      start: 6
+      end: 9
+  "const auto &x{y};":
+    labels:
+    - source: "&x{y}"
+      style: primary
+      start: 11
+      end: 16
+    - source: auto
+      style: secondary
+      start: 6
+      end: 10
+    - source: auto
+      style: secondary
+      start: 6
+      end: 10
+    - source: "{y}"
+      style: secondary
+      start: 13
+      end: 16
+  "struct S { static constexpr auto k = {1}; };":
+    labels:
+    - source: static constexpr auto k = {1};
+      style: primary
+      start: 11
+      end: 41
+    - source: auto
+      style: secondary
+      start: 28
+      end: 32
+    - source: "{1}"
+      style: secondary
+      start: 37
+      end: 40
+  "struct S { static constexpr auto k{1}; };":
+    labels:
+    - source: static constexpr auto k{1};
+      style: primary
+      start: 11
+      end: 38
+    - source: auto
+      style: secondary
+      start: 28
+      end: 32
+    - source: "{1}"
+      style: secondary
+      start: 34
+      end: 37
+  "void f() { for (auto i = {0}; ; ) {} }":
+    labels:
+    - source: i = {0}
+      style: primary
+      start: 21
+      end: 28
+    - source: auto
+      style: secondary
+      start: 16
+      end: 20
+    - source: auto
+      style: secondary
+      start: 16
+      end: 20
+    - source: "{0}"
+      style: secondary
+      start: 25
+      end: 28
+  "void f() { for (auto i{0}; i < 3; ++i) {} }":
+    labels:
+    - source: i{0}
+      style: primary
+      start: 21
+      end: 25
+    - source: auto
+      style: secondary
+      start: 16
+      end: 20
+    - source: auto
+      style: secondary
+      start: 16
+      end: 20
+    - source: "{0}"
+      style: secondary
+      start: 22
+      end: 25
+  "void f() { if (auto x{g()}) {} }":
+    labels:
+    - source: auto x{g()}
+      style: primary
+      start: 15
+      end: 26
+    - source: (auto x{g()})
+      style: secondary
+      start: 14
+      end: 27
+    - source: auto
+      style: secondary
+      start: 15
+      end: 19
+    - source: "{g()}"
+      style: secondary
+      start: 21
+      end: 26

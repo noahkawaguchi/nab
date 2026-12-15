@@ -1,0 +1,52 @@
+id: equals-init
+language: Cpp
+severity: warning
+message: >-
+  use `T x{...}` for consistency and because `T x = value` allows narrowing
+
+rule:
+  pattern: $NODE
+  any:
+    # Variables (local, namespace scope, and `for` and `if` initializers)
+    - kind: init_declarator
+    # Default member initializers
+    - kind: field_declaration
+    # Declarations in conditions, e.g. `if (T x = value)`
+    - all:
+        - kind: declaration
+        - inside: { kind: condition_clause, field: value }
+  has: { regex: "^=$", stopBy: neighbor }
+  all:
+    - any:
+        - has: { field: value, pattern: $VALUE }
+        - has: { field: default_value, pattern: $VALUE }
+    - not:
+        any:
+          # Type on the node itself (members and conditions)
+          - has: { field: type, kind: placeholder_type_specifier }
+          # Type on the enclosing declaration (variables)
+          - inside:
+              stopBy: neighbor
+              has: { field: type, kind: placeholder_type_specifier }
+
+transform:
+  # Everything before the first `=` that is not part of a comparison operator
+  BEFORE:
+    replace:
+      source: $NODE
+      replace: '(?s)^(.*?[^=!<>])\s*=[^=].*$'
+      by: ${1}
+  # Trailing `;` for members, nothing otherwise
+  AFTER:
+    replace:
+      source: $NODE
+      replace: "(?s)^.*?(;?)$"
+      by: ${1}
+  # Braced list contents, or the value itself if it is not a braced list
+  INNER:
+    replace:
+      source: $VALUE
+      replace: '(?s)^\{(.*)\}$'
+      by: ${1}
+
+fix: $BEFORE{$INNER}$AFTER
