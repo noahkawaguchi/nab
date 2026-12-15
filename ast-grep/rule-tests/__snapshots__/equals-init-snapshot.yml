@@ -1,0 +1,246 @@
+id: equals-init
+snapshots:
+  "auto fn = [] { int x = 1; return x; };":
+    fixed: auto fn = [] { int x{1}; return x; };
+    labels:
+    - source: x = 1
+      style: primary
+      start: 19
+      end: 24
+    - source: "1"
+      style: secondary
+      start: 23
+      end: 24
+    - source: "="
+      style: secondary
+      start: 21
+      end: 22
+  bool b = x <= 3;:
+    fixed: bool b{x <= 3};
+    labels:
+    - source: b = x <= 3
+      style: primary
+      start: 5
+      end: 15
+    - source: x <= 3
+      style: secondary
+      start: 9
+      end: 15
+    - source: "="
+      style: secondary
+      start: 7
+      end: 8
+  const int &r = x;:
+    fixed: const int &r{x};
+    labels:
+    - source: "&r = x"
+      style: primary
+      start: 10
+      end: 16
+    - source: x
+      style: secondary
+      start: 15
+      end: 16
+    - source: "="
+      style: secondary
+      start: 13
+      end: 14
+  "const std::string s = \"hi\";":
+    fixed: const std::string s{"hi"};
+    labels:
+    - source: s = "hi"
+      style: primary
+      start: 18
+      end: 26
+    - source: "\"hi\""
+      style: secondary
+      start: 22
+      end: 26
+    - source: "="
+      style: secondary
+      start: 20
+      end: 21
+  "int *p = nullptr, q = 3;":
+    fixed: int *p{nullptr}, q = 3;
+    labels:
+    - source: "*p = nullptr"
+      style: primary
+      start: 4
+      end: 16
+    - source: nullptr
+      style: secondary
+      start: 9
+      end: 16
+    - source: "="
+      style: secondary
+      start: 7
+      end: 8
+  "int arr[] = {1, 2};":
+    fixed: int arr[]{1, 2};
+    labels:
+    - source: arr[] = {1, 2}
+      style: primary
+      start: 4
+      end: 18
+    - source: "{1, 2}"
+      style: secondary
+      start: 12
+      end: 18
+    - source: "="
+      style: secondary
+      start: 10
+      end: 11
+  int x = 1;:
+    fixed: int x{1};
+    labels:
+    - source: x = 1
+      style: primary
+      start: 4
+      end: 9
+    - source: "1"
+      style: secondary
+      start: 8
+      end: 9
+    - source: "="
+      style: secondary
+      start: 6
+      end: 7
+  "int x = {1};":
+    fixed: int x{1};
+    labels:
+    - source: x = {1}
+      style: primary
+      start: 4
+      end: 11
+    - source: "{1}"
+      style: secondary
+      start: 8
+      end: 11
+    - source: "="
+      style: secondary
+      start: 6
+      end: 7
+  "std::enable_if_t<(1 == 1), int> x = 3;":
+    fixed: std::enable_if_t<(1 == 1), int> x{3};
+    labels:
+    - source: x = 3
+      style: primary
+      start: 32
+      end: 37
+    - source: "3"
+      style: secondary
+      start: 36
+      end: 37
+    - source: "="
+      style: secondary
+      start: 34
+      end: 35
+  "std::vector<int> v = {};":
+    fixed: std::vector<int> v{};
+    labels:
+    - source: v = {}
+      style: primary
+      start: 17
+      end: 23
+    - source: "{}"
+      style: secondary
+      start: 21
+      end: 23
+    - source: "="
+      style: secondary
+      start: 19
+      end: 20
+  "struct S { int m = 0; };":
+    fixed: struct S { int m{0}; };
+    labels:
+    - source: int m = 0;
+      style: primary
+      start: 11
+      end: 21
+    - source: "0"
+      style: secondary
+      start: 19
+      end: 20
+    - source: "="
+      style: secondary
+      start: 17
+      end: 18
+  "struct S { static constexpr int k = 5; };":
+    fixed: struct S { static constexpr int k{5}; };
+    labels:
+    - source: static constexpr int k = 5;
+      style: primary
+      start: 11
+      end: 38
+    - source: "5"
+      style: secondary
+      start: 36
+      end: 37
+    - source: "="
+      style: secondary
+      start: 34
+      end: 35
+  "struct S { std::vector<int> v = {1, 2}; };":
+    fixed: struct S { std::vector<int> v{1, 2}; };
+    labels:
+    - source: std::vector<int> v = {1, 2};
+      style: primary
+      start: 11
+      end: 39
+    - source: "{1, 2}"
+      style: secondary
+      start: 32
+      end: 38
+    - source: "="
+      style: secondary
+      start: 30
+      end: 31
+  "void f() { for (int i = 0; i < 3; ++i) {} }":
+    fixed: void f() { for (int i{0}; i < 3; ++i) {} }
+    labels:
+    - source: i = 0
+      style: primary
+      start: 20
+      end: 25
+    - source: "0"
+      style: secondary
+      start: 24
+      end: 25
+    - source: "="
+      style: secondary
+      start: 22
+      end: 23
+  "void f() { if (int x = g()) {} }":
+    fixed: void f() { if (int x{g()}) {} }
+    labels:
+    - source: int x = g()
+      style: primary
+      start: 15
+      end: 26
+    - source: g()
+      style: secondary
+      start: 23
+      end: 26
+    - source: (int x = g())
+      style: secondary
+      start: 14
+      end: 27
+    - source: "="
+      style: secondary
+      start: 21
+      end: 22
+  "void f() { if (int x = g(); x) {} }":
+    fixed: void f() { if (int x{g()}; x) {} }
+    labels:
+    - source: x = g()
+      style: primary
+      start: 19
+      end: 26
+    - source: g()
+      style: secondary
+      start: 23
+      end: 26
+    - source: "="
+      style: secondary
+      start: 21
+      end: 22

@@ -46,9 +46,10 @@ all-checks: (test '--progress') lint fmt-check spell-check
 test *ARGS: build
     ctest {{ preset }} --output-on-failure {{ ARGS }}
 
-# Build and lint with Clang-Tidy
+# Build and lint with Clang-Tidy and ast-grep (warnings as errors)
 lint: build
     run-clang-tidy -p {{ bin-dir }} -quiet -use-color -warnings-as-errors='*'
+    ast-grep test && ast-grep scan --error
 
 # Check formatting with Clang-Format
 fmt-check:

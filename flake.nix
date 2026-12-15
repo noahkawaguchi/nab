@@ -14,6 +14,8 @@
         default = pkgs.mkShell.override { stdenv = llvm.libcxxStdenv; } {
           packages = with pkgs; [
             llvm.clang-tools
+
+            ast-grep
             cmake
             codebook
             conan

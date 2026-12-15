@@ -1,0 +1,21 @@
+id: auto-braced-init
+valid:
+  - auto x = 1;
+  - auto x = std::vector<int>{1, 2};
+  - auto x(1);
+  - auto [a, b] = std::pair{1, 2};
+  - int x{1};
+  - std::initializer_list<int> il{1, 2};
+  - struct S { static constexpr auto k = 1; };
+  - void f() { if (auto x = g()) {} }
+invalid:
+  - auto x{1};
+  - auto x = {1};
+  - auto x = {1, 2};
+  - const auto &x{y};
+  - auto [a, b]{std::pair{1, 2}};
+  - struct S { static constexpr auto k{1}; };
+  - struct S { static constexpr auto k = {1}; };
+  - void f() { for (auto i{0}; i < 3; ++i) {} }
+  - void f() { for (auto i = {0}; ; ) {} }
+  - void f() { if (auto x{g()}) {} }
