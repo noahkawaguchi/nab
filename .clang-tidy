@@ -1,13 +1,10 @@
-HeaderFilterRegex: .*/(src|tests)/.*\.(h|hpp)
-
 Checks: >
   bugprone-*,
   cert-*,
   clang-analyzer-*,
   concurrency-*,
   cppcoreguidelines-*,
-  hicpp-*,
-  -hicpp-signed-bitwise,
+  google-explicit-constructor,
   misc-*,
   -misc-no-recursion,
   modernize-*,
@@ -17,3 +14,16 @@ Checks: >
   readability-*,
   -readability-avoid-nested-conditional-operator,
   -readability-identifier-length,
+
+CheckOptions:
+  # Also require `T *const p` (const pointers), not just `const T *p` (pointers
+  # to const) and provide fix-it hints
+  misc-const-correctness.WarnPointersAsValues: true
+  misc-const-correctness.TransformPointersAsValues: true
+  misc-const-correctness.TransformPointersAsPointers: true
+  # Use `auto` with casts regardless of how short the type name is
+  modernize-use-auto.MinTypeNameLength: 0
+  # Use PascalCase (which Clang-Tidy calls "CamelCase") for the names of enums
+  # and enumerators (enum variants)
+  readability-identifier-naming.EnumCase: CamelCase
+  readability-identifier-naming.EnumConstantCase: CamelCase
