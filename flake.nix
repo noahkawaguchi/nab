@@ -13,7 +13,8 @@
         # the same LLVM version as the compiler
         default = pkgs.mkShell.override { stdenv = llvm.libcxxStdenv; } {
           packages = with pkgs; [
-            llvm.clang-tools
+            # Make the tools use libc++ headers on all platforms to match the compiler
+            (llvm.clang-tools.override { enableLibcxx = true; })
 
             ast-grep
             cmake
