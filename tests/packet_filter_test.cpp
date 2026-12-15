@@ -1,8 +1,9 @@
+#include "packet_filter.hpp"
+
 #include <optional>
 
 #include <catch2/catch_test_macros.hpp>
 
-#include "packet_filter.hpp"
 #include "protocol_types.hpp"
 
 using namespace nab;
