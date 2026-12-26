@@ -25,6 +25,7 @@ caps: build
     setcap cap_net_raw,cap_net_admin+ep {{ bin-dir }}/{{ bin }}
 
 # Build and run the main executable
+[continue]
 run *ARGS: build
     ./{{ bin-dir }}/{{ bin }} {{ ARGS }}
 
